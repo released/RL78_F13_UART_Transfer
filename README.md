@@ -35,11 +35,17 @@ No protocol parser, Flash operation or formatted log belongs in an ISR.
 
 ## Build and files
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Run in this project root using installed CS+/CC-RL and Windows PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.
 
@@ -111,3 +117,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 ## GitHub updates
 
 `github_push.bat -DryRun` previews the source/image snapshot. `github_push.bat` updates the PUBLIC `released/RL78_F13_UART_Transfer` main branch after matching board acceptance. Only the reviewed literal file list and the role delivery are staged; local build outputs stay in place. Repository creation is a one-time setup step.
+
+## Role and startup flow
+
+- Role: Transfer.
+- [F13 / UART Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f13-uart).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
